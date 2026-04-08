@@ -1,0 +1,24 @@
+<!-- Button Component Template -->
+
+<button
+  class="button button--{{variant}} button--{{size}}{{#if disabled}} button--disabled{{/if}}"
+  type="{{type}}"
+  {{#if disabled}}disabled aria-disabled="true"{{/if}}
+  {{#if ariaLabel}}aria-label="{{ariaLabel}}"{{/if}}
+>
+  {{#if icon}}
+  <span class="button__icon" aria-hidden="true">{{icon}}</span>
+  {{/if}}
+  <span class="button__text">{{text}}</span>
+</button>
+
+<!--
+Usage:
+  variant: primary | secondary | ghost | danger
+  size: sm | md | lg
+  type: button | submit | reset
+  disabled: true | false
+  ariaLabel: string (required for icon-only buttons)
+  icon: SVG string (optional)
+  text: string
+-->

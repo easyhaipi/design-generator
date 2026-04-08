@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="赛博朋克风格落地页 - 霓虹科技">
+  <title>NEXUS // 未来已来</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="landing">
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1 class="hero__title" data-text="NEXUS">NEXUS</h1>
+      <p class="hero__subtitle">// 连接未来，定义可能 _</p>
+      <div class="hero__actions">
+        <button class="button button--primary button--lg">
+          进入系统
+        </button>
+        <button class="button button--secondary button--lg">
+          了解更多
+        </button>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" aria-label="核心特性">
+      <article class="card card--default card--md feature-card">
+        <div class="feature-card__icon">⚡</div>
+        <h3 class="feature-card__title">量子加速</h3>
+        <p class="feature-card__description">
+          基于量子计算的极速处理引擎，纳秒级响应，突破传统计算极限。
+        </p>
+      </article>
+
+      <article class="card card--default card--md feature-card">
+        <div class="feature-card__icon">🔮</div>
+        <h3 class="feature-card__title">神经接口</h3>
+        <p class="feature-card__description">
+          直连神经网络的沉浸式交互，意念控制，无缝体验数字世界。
+        </p>
+      </article>
+
+      <article class="card card--default card--md feature-card">
+        <div class="feature-card__icon">🛡️</div>
+        <h3 class="feature-card__title">加密护盾</h3>
+        <p class="feature-card__description">
+          军用级量子加密协议，数据安全不可破解，守护你的数字资产。
+        </p>
+      </article>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: var(--spacing-16); text-align: center; background: var(--color-background);">
+      <h2 style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: var(--spacing-4);">
+        准备好了吗？
+      </h2>
+      <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); margin-bottom: var(--spacing-8); max-width: 600px; margin-left: auto; margin-right: auto;">
+        加入 10,000+ 先驱者，共同探索数字边疆。早鸟通道限时开放中。
+      </p>
+      
+      <!-- Email Signup Form -->
+      <form class="form" style="max-width: 500px; margin: 0 auto;" aria-label="邮箱订阅">
+        <div class="form-group">
+          <label for="email" class="form-label">邮箱地址</label>
+          <div style="display: flex; gap: var(--spacing-2);">
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="form-input" 
+              placeholder="your@email.com"
+              required
+              aria-required="true"
+              style="flex: 1;"
+            >
+            <button type="submit" class="button button--primary button--md">
+              订阅
+            </button>
+          </div>
+          <span class="form-hint">我们尊重您的隐私，绝不发送垃圾邮件。</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer__text">
+        &copy; 2087 NEXUS CORP. ALL RIGHTS RESERVED. // SYSTEM v3.14.159
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Simple form submission handler
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (email) {
+        alert('感谢订阅！系统将在 24 小时内发送确认邮件至 ' + email);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L1",
+  "name": "material3",
+  "description": "Material Design 3 基础配置",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "none": "0",
+      "xs": "4px",
+      "sm": "8px",
+      "md": "12px",
+      "lg": "16px",
+      "xl": "28px",
+      "2xl": "32px",
+      "full": "9999px"
+    },
+    
+    "shadow": {
+      "none": "none",
+      "xs": "0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15)",
+      "sm": "0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15)",
+      "md": "0 4px 8px 3px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.3)",
+      "lg": "0 6px 10px 4px rgba(0,0,0,0.15), 0 2px 3px rgba(0,0,0,0.3)",
+      "xl": "0 8px 12px 6px rgba(0,0,0,0.15), 0 4px 4px rgba(0,0,0,0.3)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'Roboto', system-ui, -apple-system, sans-serif",
+        "serif": "'Roboto Serif', Georgia, serif",
+        "mono": "'Roboto Mono', monospace"
+      }
+    },
+    
+    "animation": {
+      "duration": {
+        "fast": "50ms",
+        "normal": "200ms",
+        "slow": "300ms",
+        "slower": "500ms"
+      },
+      "easing": {
+        "linear": "linear",
+        "standard": "cubic-bezier(0.2, 0, 0, 1)",
+        "standardAccelerate": "cubic-bezier(0.3, 0, 1, 1)",
+        "standardDecelerate": "cubic-bezier(0, 0, 0, 1)",
+        "emphasized": "cubic-bezier(0.2, 0, 0, 1)",
+        "emphasizedAccelerate": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+        "emphasizedDecelerate": "cubic-bezier(0.05, 0.7, 0.1, 1)"
+      }
+    }
+  }
+}

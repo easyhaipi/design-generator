@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "apple-minimal",
+  "category": "modern-standard",
+  "name": "Apple 极简风格",
+  "description": "Apple HIG 极简风格，简洁优雅",
+  "extends": "foundations/apple-hig.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "8px",
+      "md": "12px",
+      "lg": "16px",
+      "xl": "20px"
+    },
+    
+    "colors": {
+      "primary": "#007AFF",
+      "primary-hover": "#0066CC",
+      "primary-active": "#004999",
+      "primary-bg": "rgba(0, 122, 255, 0.08)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#5E5CE6",
+      "on-secondary": "#FFFFFF",
+      
+      "success": "#30D158",
+      "warning": "#FF9F0A",
+      "error": "#FF453A",
+      
+      "background": "#FFFFFF",
+      "background-secondary": "#F2F2F7",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#000000",
+        "secondary": "#3C3C43",
+        "muted": "#8E8E93",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#E5E5EA",
+        "hover": "#C7C7CC",
+        "focus": "#007AFF"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 1px 3px rgba(0,0,0,0.08)",
+      "md": "0 4px 12px rgba(0,0,0,0.1)",
+      "lg": "0 8px 24px rgba(0,0,0,0.12)"
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "fontWeight": "var(--font-semibold)",
+      "letterSpacing": "-0.01em"
+    },
+    "Card": {
+      "borderRadius": "var(--radius-lg)",
+      "boxShadow": "var(--shadow-sm)"
+    },
+    "Form": {
+      "input": {
+        "borderRadius": "var(--radius-md)",
+        "border": "none",
+        "background": "var(--color-background-secondary)"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+/**
+ * @file tokens.css
+ * @description 设计令牌 - 金融科技极简风格
+ * @generated-by design-generator
+ * @scenario fintech-minimal
+ * @version 1.0.0
+ */
+
+:root {
+  /* ========================================
+     COLORS
+     ======================================== */
+  
+  /* Primary */
+  --color-primary: #0066FF;
+  --color-primary-hover: #0052CC;
+  --color-primary-active: #003D99;
+  --color-on-primary: #FFFFFF;
+  --color-primary-alpha: rgba(0, 102, 255, 0.12);
+  
+  /* Secondary */
+  --color-secondary: #00C853;
+  --color-secondary-hover: #00A844;
+  --color-on-secondary: #FFFFFF;
+  
+  /* Error */
+  --color-error: #FF3B30;
+  --color-error-hover: #CC2F26;
+  --color-on-error: #FFFFFF;
+  --color-error-alpha: rgba(255, 59, 48, 0.12);
+  
+  /* Warning */
+  --color-warning: #FF9500;
+  --color-on-warning: #000000;
+  
+  /* Success */
+  --color-success: #34C759;
+  --color-on-success: #FFFFFF;
+  
+  /* Neutral */
+  --color-background: #FFFFFF;
+  --color-surface: #F5F7FA;
+  --color-surface-hover: #EBEEF5;
+  --color-border: #E4E7ED;
+  --color-border-light: #F0F2F5;
+  
+  /* Text */
+  --color-text-primary: #1D2129;
+  --color-text-secondary: #646A73;
+  --color-text-placeholder: #C0C4CC;
+  --color-text-disabled: #C0C4CC;
+  
+  /* ========================================
+     RADIUS
+     ======================================== */
+  
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  
+  /* ========================================
+     SHADOW
+     ======================================== */
+  
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+  
+  /* ========================================
+     SPACING
+     ======================================== */
+  
+  --spacing-0: 0;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  
+  /* ========================================
+     TYPOGRAPHY
+     ======================================== */
+  
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+  
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* ========================================
+     ANIMATION
+     ======================================== */
+  
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* ========================================
+     GRID
+     ======================================== */
+  
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --grid-container-max: 1280px;
+  
+  /* ========================================
+     Z-INDEX
+     ======================================== */
+  
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}

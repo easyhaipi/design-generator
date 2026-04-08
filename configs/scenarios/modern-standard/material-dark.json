@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "material-dark",
+  "category": "modern-standard",
+  "name": "Material Design 3 深色",
+  "description": "Google Material Design 3 深色主题，优雅护眼",
+  "extends": "foundations/material3.json",
+  
+  "overrides": {
+    "colors": {
+      "primary": "#D0BCFF",
+      "primary-hover": "#E0D0FF",
+      "primary-active": "#B69DF8",
+      "primary-bg": "rgba(208, 188, 255, 0.08)",
+      "primary-bg-active": "rgba(208, 188, 255, 0.12)",
+      "on-primary": "#381E72",
+      
+      "secondary": "#CCC2DC",
+      "on-secondary": "#332D41",
+      
+      "tertiary": "#EFB8C8",
+      "on-tertiary": "#492532",
+      
+      "success": "#A7D653",
+      "warning": "#FFD93D",
+      "error": "#F2B8B5",
+      
+      "background": "#141218",
+      "background-secondary": "#1C1B1F",
+      "surface": "#1C1B1F",
+      "surface-elevated": "#2B2930",
+      "surface-variant": "#49454F",
+      
+      "text": {
+        "primary": "#E6E1E5",
+        "secondary": "#CAC4D0",
+        "muted": "#938F99",
+        "inverse": "#1C1B1F"
+      },
+      
+      "border": {
+        "default": "#49454F",
+        "hover": "#79747E",
+        "focus": "#D0BCFF"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 1px 2px rgba(0,0,0,0.5), 0 1px 3px 1px rgba(0,0,0,0.25)",
+      "md": "0 4px 8px 3px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.5)",
+      "lg": "0 6px 10px 4px rgba(0,0,0,0.25), 0 2px 3px rgba(0,0,0,0.5)"
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "borderRadius": "var(--radius-xl)"
+    },
+    "Card": {
+      "borderRadius": "var(--radius-xl)",
+      "background": "var(--color-surface-elevated)"
+    }
+  }
+}

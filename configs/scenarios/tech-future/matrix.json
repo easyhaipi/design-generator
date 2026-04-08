@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "matrix",
+  "category": "tech-future",
+  "name": "黑客帝国",
+  "description": "Matrix 风格，绿色代码雨效果",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "0",
+      "md": "0",
+      "lg": "0"
+    },
+    
+    "colors": {
+      "primary": "#00FF41",
+      "primary-hover": "#00FF66",
+      "primary-active": "#00CC33",
+      "primary-bg": "rgba(0, 255, 65, 0.1)",
+      "on-primary": "#0D0208",
+      
+      "secondary": "#008F11",
+      "on-secondary": "#00FF41",
+      
+      "success": "#00FF41",
+      "warning": "#00FF41",
+      "error": "#FF0040",
+      
+      "background": "#0D0208",
+      "background-secondary": "#0A0A0A",
+      "surface": "#0D0208",
+      "surface-elevated": "#1A1A1A",
+      
+      "text": {
+        "primary": "#00FF41",
+        "secondary": "#008F11",
+        "muted": "#003B00",
+        "inverse": "#0D0208"
+      },
+      
+      "border": {
+        "default": "#003B00",
+        "hover": "#008F11",
+        "focus": "#00FF41"
+      }
+    },
+    
+    "shadow": {
+      "matrix-glow": "0 0 10px #00FF41, 0 0 20px #00FF41",
+      "sm": "0 0 5px rgba(0, 255, 65, 0.3)",
+      "md": "0 0 10px rgba(0, 255, 65, 0.5)",
+      "lg": "0 0 20px rgba(0, 255, 65, 0.7)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'Share Tech Mono', 'Courier New', monospace",
+        "mono": "'Share Tech Mono', 'Courier New', monospace"
+      }
+    }
+  },
+  
+  "effects": {
+    "matrixRain": {
+      "enabled": true,
+      "color": "#00FF41",
+      "opacity": 0.1
+    },
+    "terminal": {
+      "enabled": true,
+      "cursorBlink": true
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "border": "1px solid var(--color-primary)",
+      "background": "transparent",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.1em",
+      "hover": {
+        "background": "var(--color-primary)",
+        "color": "var(--color-on-primary)",
+        "boxShadow": "var(--shadow-matrix-glow)"
+      }
+    },
+    "Card": {
+      "border": "1px solid var(--color-border-default)",
+      "background": "rgba(0, 255, 65, 0.02)"
+    },
+    "Form": {
+      "input": {
+        "borderColor": "var(--color-border-default)",
+        "background": "transparent",
+        "color": "var(--color-text-primary)"
+      }
+    }
+  }
+}

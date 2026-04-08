@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "material-light",
+  "category": "modern-standard",
+  "name": "Material Design 3 浅色",
+  "description": "Google Material Design 3 浅色主题，清新现代",
+  "extends": "foundations/material3.json",
+  
+  "overrides": {
+    "colors": {
+      "primary": "#6750A4",
+      "primary-hover": "#7965AF",
+      "primary-active": "#553B96",
+      "primary-bg": "rgba(103, 80, 164, 0.08)",
+      "primary-bg-active": "rgba(103, 80, 164, 0.12)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#625B71",
+      "secondary-hover": "#7A7289",
+      "on-secondary": "#FFFFFF",
+      
+      "tertiary": "#7D5260",
+      "on-tertiary": "#FFFFFF",
+      
+      "success": "#386A20",
+      "warning": "#7D5800",
+      "error": "#B3261E",
+      
+      "background": "#FEF7FF",
+      "background-secondary": "#F3EDF7",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      "surface-variant": "#E7E0EC",
+      
+      "text": {
+        "primary": "#1C1B1F",
+        "secondary": "#49454F",
+        "muted": "#79747E",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#CAC4D0",
+        "hover": "#938F99",
+        "focus": "#6750A4"
+      }
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "borderRadius": "var(--radius-xl)"
+    },
+    "Card": {
+      "borderRadius": "var(--radius-xl)"
+    }
+  }
+}

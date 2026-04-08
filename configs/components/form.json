@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L2",
+  "component": "Form",
+  "description": "表单组件规范，定义输入控件和验证",
+  
+  "base": {
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": "var(--spacing-4)"
+  },
+  
+  "parts": {
+    "group": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "var(--spacing-1)"
+    },
+    "label": {
+      "display": "block",
+      "fontSize": "var(--font-size-sm)",
+      "fontWeight": "var(--font-medium)",
+      "color": "var(--color-text-primary)",
+      "marginBottom": "var(--spacing-1)"
+    },
+    "labelRequired": {
+      "color": "var(--color-error)",
+      "marginLeft": "var(--spacing-1)"
+    },
+    "input": {
+      "width": "100%",
+      "padding": "var(--spacing-2) var(--spacing-3)",
+      "border": "1px solid var(--color-border)",
+      "borderRadius": "var(--radius-md)",
+      "fontSize": "var(--font-size-base)",
+      "color": "var(--color-text-primary)",
+      "background": "var(--color-surface)",
+      "transition": "border-color var(--duration-fast) var(--easing-ease-out), box-shadow var(--duration-fast) var(--easing-ease-out)"
+    },
+    "inputFocus": {
+      "outline": "none",
+      "borderColor": "var(--color-primary)",
+      "boxShadow": "0 0 0 3px var(--color-primary-bg)"
+    },
+    "inputError": {
+      "borderColor": "var(--color-error)",
+      "boxShadow": "0 0 0 3px rgba(239, 68, 68, 0.1)"
+    },
+    "inputDisabled": {
+      "background": "var(--color-background-secondary)",
+      "color": "var(--color-text-muted)",
+      "cursor": "not-allowed"
+    },
+    "helperText": {
+      "fontSize": "var(--font-size-sm)",
+      "color": "var(--color-text-secondary)",
+      "marginTop": "var(--spacing-1)"
+    },
+    "errorText": {
+      "fontSize": "var(--font-size-sm)",
+      "color": "var(--color-error)",
+      "marginTop": "var(--spacing-1)"
+    }
+  },
+  
+  "inputSizes": {
+    "sm": {
+      "padding": "var(--spacing-1.5) var(--spacing-2)",
+      "fontSize": "var(--font-size-sm)",
+      "height": "32px"
+    },
+    "md": {
+      "padding": "var(--spacing-2) var(--spacing-3)",
+      "fontSize": "var(--font-size-base)",
+      "height": "40px"
+    },
+    "lg": {
+      "padding": "var(--spacing-3) var(--spacing-4)",
+      "fontSize": "var(--font-size-lg)",
+      "height": "48px"
+    }
+  },
+  
+  "states": {
+    "default": {
+      "borderColor": "var(--color-border)"
+    },
+    "hover": {
+      "borderColor": "var(--color-border-hover)"
+    },
+    "focus": {
+      "borderColor": "var(--color-primary)",
+      "boxShadow": "0 0 0 3px var(--color-primary-bg)"
+    },
+    "error": {
+      "borderColor": "var(--color-error)"
+    },
+    "success": {
+      "borderColor": "var(--color-success)"
+    },
+    "disabled": {
+      "background": "var(--color-background-secondary)",
+      "cursor": "not-allowed"
+    }
+  },
+  
+  "validation": {
+    "showOnBlur": true,
+    "showOnChange": false,
+    "showOnSubmit": true,
+    "debounce": 300
+  },
+  
+  "accessibility": {
+    "labelRequired": true,
+    "errorAnnouncement": true,
+    "keyboardNavigation": true
+  },
+  
+  "forbidden": [
+    "input-without-label",
+    "error-without-message",
+    "disabled-without-explanation"
+  ]
+}

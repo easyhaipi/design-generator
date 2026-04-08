@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L2",
+  "component": "Card",
+  "description": "卡片组件规范，定义容器和内容布局",
+  
+  "base": {
+    "display": "flex",
+    "flexDirection": "column",
+    "background": "var(--color-surface)",
+    "borderRadius": "var(--radius-lg)",
+    "boxShadow": "var(--shadow-sm)",
+    "overflow": "hidden",
+    "transition": "box-shadow var(--duration-normal) var(--easing-ease-out)"
+  },
+  
+  "variants": {
+    "default": {
+      "default": {
+        "border": "none"
+      },
+      "hover": {
+        "boxShadow": "var(--shadow-md)"
+      }
+    },
+    "outlined": {
+      "default": {
+        "border": "1px solid var(--color-border)",
+        "boxShadow": "none"
+      },
+      "hover": {
+        "borderColor": "var(--color-border-hover)"
+      }
+    },
+    "elevated": {
+      "default": {
+        "boxShadow": "var(--shadow-lg)"
+      },
+      "hover": {
+        "boxShadow": "var(--shadow-xl)"
+      }
+    },
+    "interactive": {
+      "default": {
+        "cursor": "pointer"
+      },
+      "hover": {
+        "boxShadow": "var(--shadow-lg)",
+        "transform": "translateY(-2px)"
+      },
+      "active": {
+        "transform": "translateY(0)"
+      }
+    }
+  },
+  
+  "parts": {
+    "header": {
+      "padding": "var(--spacing-4)",
+      "borderBottom": "1px solid var(--color-border)",
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "space-between"
+    },
+    "title": {
+      "margin": "0",
+      "fontSize": "var(--font-size-lg)",
+      "fontWeight": "var(--font-semibold)",
+      "color": "var(--color-text-primary)"
+    },
+    "subtitle": {
+      "margin": "var(--spacing-1) 0 0 0",
+      "fontSize": "var(--font-size-sm)",
+      "color": "var(--color-text-secondary)"
+    },
+    "body": {
+      "padding": "var(--spacing-4)",
+      "flex": "1"
+    },
+    "footer": {
+      "padding": "var(--spacing-4)",
+      "borderTop": "1px solid var(--color-border)",
+      "background": "var(--color-background-secondary)",
+      "display": "flex",
+      "alignItems": "center",
+      "gap": "var(--spacing-2)"
+    },
+    "media": {
+      "width": "100%",
+      "objectFit": "cover"
+    }
+  },
+  
+  "sizes": {
+    "sm": {
+      "header": {
+        "padding": "var(--spacing-3)"
+      },
+      "body": {
+        "padding": "var(--spacing-3)"
+      },
+      "footer": {
+        "padding": "var(--spacing-3)"
+      }
+    },
+    "md": {
+      "header": {
+        "padding": "var(--spacing-4)"
+      },
+      "body": {
+        "padding": "var(--spacing-4)"
+      },
+      "footer": {
+        "padding": "var(--spacing-4)"
+      }
+    },
+    "lg": {
+      "header": {
+        "padding": "var(--spacing-6)"
+      },
+      "body": {
+        "padding": "var(--spacing-6)"
+      },
+      "footer": {
+        "padding": "var(--spacing-6)"
+      }
+    }
+  },
+  
+  "accessibility": {
+    "landmark": false,
+    "focusVisible": true
+  },
+  
+  "forbidden": [
+    "nested-cards",
+    "excessive-shadow-depth",
+    "inconsistent-padding"
+  ]
+}

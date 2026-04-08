@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L2",
+  "component": "Button",
+  "description": "按钮组件规范，定义交互逻辑和状态",
+  
+  "base": {
+    "display": "inline-flex",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "borderWidth": "1px",
+    "borderStyle": "solid",
+    "borderColor": "transparent",
+    "cursor": "pointer",
+    "userSelect": "none",
+    "transition": "all var(--duration-normal) var(--easing-ease-out)",
+    "fontFamily": "var(--font-sans)",
+    "fontWeight": "var(--font-medium)",
+    "textDecoration": "none",
+    "whiteSpace": "nowrap"
+  },
+  
+  "sizes": {
+    "sm": {
+      "padding": "var(--spacing-1.5) var(--spacing-3)",
+      "fontSize": "var(--font-size-sm)",
+      "height": "32px",
+      "borderRadius": "var(--radius-sm)",
+      "gap": "var(--spacing-1)"
+    },
+    "md": {
+      "padding": "var(--spacing-2) var(--spacing-4)",
+      "fontSize": "var(--font-size-base)",
+      "height": "40px",
+      "borderRadius": "var(--radius-md)",
+      "gap": "var(--spacing-2)"
+    },
+    "lg": {
+      "padding": "var(--spacing-3) var(--spacing-6)",
+      "fontSize": "var(--font-size-lg)",
+      "height": "48px",
+      "borderRadius": "var(--radius-md)",
+      "gap": "var(--spacing-2)"
+    }
+  },
+  
+  "variants": {
+    "primary": {
+      "default": {
+        "background": "var(--color-primary)",
+        "color": "var(--color-on-primary)",
+        "borderColor": "var(--color-primary)"
+      },
+      "hover": {
+        "background": "var(--color-primary-hover)",
+        "boxShadow": "var(--shadow-md)"
+      },
+      "active": {
+        "background": "var(--color-primary-active)",
+        "boxShadow": "var(--shadow-sm)"
+      },
+      "focus": {
+        "outline": "2px solid var(--color-primary)",
+        "outlineOffset": "2px"
+      },
+      "disabled": {
+        "background": "var(--color-primary)",
+        "color": "var(--color-on-primary)",
+        "opacity": "0.5",
+        "cursor": "not-allowed",
+        "boxShadow": "none"
+      }
+    },
+    "secondary": {
+      "default": {
+        "background": "var(--color-secondary)",
+        "color": "var(--color-on-secondary)",
+        "borderColor": "var(--color-secondary)"
+      },
+      "hover": {
+        "background": "var(--color-secondary-hover)",
+        "boxShadow": "var(--shadow-md)"
+      },
+      "active": {
+        "background": "var(--color-secondary-active)"
+      },
+      "disabled": {
+        "opacity": "0.5",
+        "cursor": "not-allowed"
+      }
+    },
+    "outline": {
+      "default": {
+        "background": "transparent",
+        "color": "var(--color-primary)",
+        "borderColor": "var(--color-primary)"
+      },
+      "hover": {
+        "background": "var(--color-primary)",
+        "color": "var(--color-on-primary)"
+      },
+      "active": {
+        "background": "var(--color-primary-active)"
+      },
+      "disabled": {
+        "opacity": "0.5",
+        "cursor": "not-allowed"
+      }
+    },
+    "ghost": {
+      "default": {
+        "background": "transparent",
+        "color": "var(--color-primary)",
+        "borderColor": "transparent"
+      },
+      "hover": {
+        "background": "var(--color-primary-bg)"
+      },
+      "active": {
+        "background": "var(--color-primary-bg-active)"
+      },
+      "disabled": {
+        "opacity": "0.5",
+        "cursor": "not-allowed"
+      }
+    },
+    "danger": {
+      "default": {
+        "background": "var(--color-error)",
+        "color": "var(--color-on-error)",
+        "borderColor": "var(--color-error)"
+      },
+      "hover": {
+        "background": "var(--color-error-hover)"
+      },
+      "disabled": {
+        "opacity": "0.5",
+        "cursor": "not-allowed"
+      }
+    }
+  },
+  
+  "interactions": {
+    "ripple": true,
+    "rippleColor": "currentColor",
+    "rippleOpacity": 0.3,
+    "debounce": 100,
+    "loadingSpinner": true
+  },
+  
+  "accessibility": {
+    "minHeight": "44px",
+    "minWidth": "44px",
+    "focusVisible": true,
+    "ariaLabel": true
+  },
+  
+  "forbidden": [
+    "flat-design-without-feedback",
+    "no-hover-state",
+    "inconsistent-border-radius",
+    "non-accessible-color-contrast",
+    "no-focus-indicator"
+  ]
+}

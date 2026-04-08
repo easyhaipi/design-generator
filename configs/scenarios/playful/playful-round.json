@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "playful-round",
+  "category": "playful",
+  "name": "活泼圆润",
+  "description": "活泼圆润风格，友好亲切",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "12px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "2xl": "48px",
+      "full": "9999px"
+    },
+    
+    "colors": {
+      "primary": "#FF7A00",
+      "primary-hover": "#FF6600",
+      "primary-active": "#E56B00",
+      "primary-bg": "rgba(255, 122, 0, 0.1)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#00B4D8",
+      "on-secondary": "#FFFFFF",
+      
+      "accent": "#9B5DE5",
+      
+      "success": "#00C853",
+      "warning": "#FFB300",
+      "error": "#FF5252",
+      
+      "background": "#FFF8F0",
+      "background-secondary": "#FFF3E6",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#2D3436",
+        "secondary": "#636E72",
+        "muted": "#B2BEC3",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#FFE0C0",
+        "hover": "#FFC080",
+        "focus": "#FF7A00"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 2px 8px rgba(255, 122, 0, 0.1)",
+      "md": "0 4px 16px rgba(255, 122, 0, 0.15)",
+      "lg": "0 8px 32px rgba(255, 122, 0, 0.2)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'Nunito', 'Quicksand', -apple-system, sans-serif"
+      }
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "borderRadius": "var(--radius-full)",
+      "padding": "var(--spacing-3) var(--spacing-6)"
+    },
+    "Card": {
+      "borderRadius": "var(--radius-2xl)",
+      "border": "none"
+    },
+    "Form": {
+      "input": {
+        "borderRadius": "var(--radius-xl)"
+      }
+    }
+  }
+}

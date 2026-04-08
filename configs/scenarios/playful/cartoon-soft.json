@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "cartoon-soft",
+  "category": "playful",
+  "name": "卡通柔和",
+  "description": "卡通柔和风格，温馨可爱",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "10px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "2xl": "40px",
+      "full": "9999px"
+    },
+    
+    "colors": {
+      "primary": "#FF9AA2",
+      "primary-hover": "#FF7A85",
+      "primary-active": "#FF5A68",
+      "primary-bg": "rgba(255, 154, 162, 0.2)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#B5EAD7",
+      "on-secondary": "#2D3436",
+      
+      "accent": "#FFDAC1",
+      "on-accent": "#2D3436",
+      
+      "tertiary": "#E2F0CB",
+      
+      "success": "#C7F9CC",
+      "warning": "#FFE5A0",
+      "error": "#FFB3BA",
+      
+      "background": "#FFFEF9",
+      "background-secondary": "#FFF9F0",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#5D576B",
+        "secondary": "#8B8598",
+        "muted": "#B8B3C3",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#F0E6E8",
+        "hover": "#E0C6CA",
+        "focus": "#FF9AA2"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 2px 8px rgba(255, 154, 162, 0.15)",
+      "md": "0 4px 16px rgba(255, 154, 162, 0.2)",
+      "lg": "0 8px 32px rgba(255, 154, 162, 0.25)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'Comic Neue', 'Nunito', -apple-system, sans-serif"
+      }
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "borderRadius": "var(--radius-full)",
+      "fontWeight": "var(--font-semibold)",
+      "border": "none"
+    },
+    "Card": {
+      "borderRadius": "var(--radius-2xl)",
+      "border": "none",
+      "boxShadow": "var(--shadow-md)"
+    },
+    "Form": {
+      "input": {
+        "borderRadius": "var(--radius-xl)",
+        "border": "2px solid var(--color-border)"
+      }
+    }
+  }
+}

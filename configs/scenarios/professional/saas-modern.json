@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "saas-modern",
+  "category": "professional",
+  "name": "现代 SaaS",
+  "description": "现代 SaaS 风格，清新活力",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "6px",
+      "md": "10px",
+      "lg": "16px",
+      "xl": "24px"
+    },
+    
+    "colors": {
+      "primary": "#7C3AED",
+      "primary-hover": "#6D28D9",
+      "primary-active": "#5B21B6",
+      "primary-bg": "rgba(124, 58, 237, 0.1)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#EC4899",
+      "on-secondary": "#FFFFFF",
+      
+      "accent": "#06B6D4",
+      
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      
+      "background": "#FAFAFA",
+      "background-secondary": "#F3F4F6",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#111827",
+        "secondary": "#6B7280",
+        "muted": "#9CA3AF",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#E5E7EB",
+        "hover": "#D1D5DB",
+        "focus": "#7C3AED"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 1px 2px rgba(0, 0, 0, 0.05)",
+      "md": "0 4px 6px rgba(0, 0, 0, 0.07)",
+      "lg": "0 10px 15px rgba(0, 0, 0, 0.1)",
+      "xl": "0 20px 25px rgba(0, 0, 0, 0.15)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+      }
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "borderRadius": "var(--radius-lg)",
+      "fontWeight": "var(--font-semibold)"
+    },
+    "Card": {
+      "borderRadius": "var(--radius-xl)",
+      "border": "none",
+      "boxShadow": "var(--shadow-md)"
+    },
+    "Form": {
+      "input": {
+        "borderRadius": "var(--radius-lg)"
+      }
+    }
+  }
+}

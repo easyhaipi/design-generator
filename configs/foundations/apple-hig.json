@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L1",
+  "name": "apple-hig",
+  "description": "Apple Human Interface Guidelines 基础配置",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "none": "0",
+      "xs": "4px",
+      "sm": "6px",
+      "md": "10px",
+      "lg": "14px",
+      "xl": "20px",
+      "2xl": "28px",
+      "full": "9999px"
+    },
+    
+    "shadow": {
+      "none": "none",
+      "xs": "0 1px 2px rgba(0,0,0,0.04)",
+      "sm": "0 2px 8px rgba(0,0,0,0.08)",
+      "md": "0 4px 16px rgba(0,0,0,0.12)",
+      "lg": "0 8px 32px rgba(0,0,0,0.16)",
+      "xl": "0 16px 48px rgba(0,0,0,0.2)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif",
+        "serif": "'New York', Georgia, serif",
+        "mono": "SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+      },
+      "fontWeight": {
+        "thin": "100",
+        "extralight": "200",
+        "light": "300",
+        "normal": "400",
+        "medium": "500",
+        "semibold": "600",
+        "bold": "700",
+        "extrabold": "800",
+        "black": "900"
+      }
+    },
+    
+    "animation": {
+      "duration": {
+        "fast": "150ms",
+        "normal": "250ms",
+        "slow": "350ms",
+        "slower": "500ms"
+      },
+      "easing": {
+        "linear": "linear",
+        "easeIn": "cubic-bezier(0.42, 0, 1, 1)",
+        "easeOut": "cubic-bezier(0, 0, 0.58, 1)",
+        "easeInOut": "cubic-bezier(0.42, 0, 0.58, 1)",
+        "spring": "cubic-bezier(0.175, 0.885, 0.32, 1.275)"
+      }
+    },
+    
+    "colors": {
+      "primary": "#007AFF",
+      "primary-hover": "#0066CC",
+      "primary-active": "#004999",
+      "primary-bg": "rgba(0, 122, 255, 0.1)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#5856D6",
+      "secondary-hover": "#4644B5",
+      "on-secondary": "#FFFFFF",
+      
+      "success": "#34C759",
+      "warning": "#FF9500",
+      "error": "#FF3B30",
+      
+      "background": "#FFFFFF",
+      "background-secondary": "#F2F2F7",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#000000",
+        "secondary": "#3C3C43",
+        "muted": "#8E8E93",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#C6C6C8",
+        "hover": "#A1A1A4",
+        "focus": "#007AFF"
+      }
+    }
+  }
+}

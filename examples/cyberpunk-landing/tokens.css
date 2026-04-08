@@ -1,0 +1,161 @@
+/**
+ * @file tokens.css
+ * @description 设计令牌 - 赛博朋克风格
+ * @generated-by design-generator
+ * @scenario cyberpunk
+ * @version 1.0.0
+ */
+
+:root {
+  /* ========================================
+     COLORS - 赛博朋克霓虹色
+     ======================================== */
+  
+  /* Primary - 霓虹青 */
+  --color-primary: #00FFFF;
+  --color-primary-hover: #33FFFF;
+  --color-primary-active: #00CCCC;
+  --color-on-primary: #0A0A0F;
+  --color-primary-alpha: rgba(0, 255, 255, 0.15);
+  
+  /* Secondary - 霓虹品红 */
+  --color-secondary: #FF00FF;
+  --color-secondary-hover: #FF33FF;
+  --color-on-secondary: #0A0A0F;
+  
+  /* Accent - 霓虹黄 */
+  --color-accent: #FFFF00;
+  --color-accent-hover: #FFFF33;
+  --color-on-accent: #0A0A0F;
+  
+  /* Error */
+  --color-error: #FF3366;
+  --color-error-hover: #FF5588;
+  --color-on-error: #0A0A0F;
+  --color-error-alpha: rgba(255, 51, 102, 0.15);
+  
+  /* Warning */
+  --color-warning: #FF9900;
+  --color-on-warning: #0A0A0F;
+  
+  /* Success */
+  --color-success: #00FF88;
+  --color-on-success: #0A0A0F;
+  
+  /* Background - 深色系 */
+  --color-background: #0A0A0F;
+  --color-surface: #1A1A2E;
+  --color-surface-hover: #252540;
+  --color-border: #2A2A4A;
+  --color-border-light: #1F1F35;
+  
+  /* Text */
+  --color-text-primary: #E0E0E0;
+  --color-text-secondary: #A0A0B0;
+  --color-text-placeholder: #606080;
+  --color-text-disabled: #404060;
+  
+  /* ========================================
+     RADIUS - 锐利边角
+     ======================================== */
+  
+  --radius-none: 0;
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+  --radius-full: 9999px;
+  
+  /* ========================================
+     SHADOW - 霓虹发光
+     ======================================== */
+  
+  --shadow-none: none;
+  --shadow-sm: 0 0 10px rgba(0, 255, 255, 0.2);
+  --shadow-md: 0 0 20px rgba(0, 255, 255, 0.4);
+  --shadow-lg: 0 0 40px rgba(0, 255, 255, 0.5);
+  --shadow-xl: 0 0 60px rgba(0, 255, 255, 0.6);
+  
+  /* Glow shadows */
+  --shadow-glow-primary: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3);
+  --shadow-glow-secondary: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+  --shadow-glow-accent: 0 0 20px rgba(255, 255, 0, 0.5), 0 0 40px rgba(255, 255, 0, 0.3);
+  
+  /* ========================================
+     SPACING
+     ======================================== */
+  
+  --spacing-0: 0;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  
+  /* ========================================
+     TYPOGRAPHY - 科技字体
+     ======================================== */
+  
+  --font-sans: 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
+  --font-mono: 'Fira Code', 'JetBrains Mono', monospace;
+  
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+  --font-size-5xl: 3rem;       /* 48px */
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* ========================================
+     ANIMATION - 快速响应
+     ======================================== */
+  
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* ========================================
+     GRID
+     ======================================== */
+  
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  --grid-container-max: 1440px;
+  
+  /* ========================================
+     Z-INDEX
+     ======================================== */
+  
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');

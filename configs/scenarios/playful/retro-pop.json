@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "retro-pop",
+  "category": "playful",
+  "name": "复古波普",
+  "description": "复古波普风格，大胆配色",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "0",
+      "md": "0",
+      "lg": "0"
+    },
+    
+    "colors": {
+      "primary": "#FF006E",
+      "primary-hover": "#E60063",
+      "primary-active": "#CC0058",
+      "primary-bg": "rgba(255, 0, 110, 0.1)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#3A86FF",
+      "on-secondary": "#FFFFFF",
+      
+      "accent": "#FFBE0B",
+      "on-accent": "#1A1A2E",
+      
+      "tertiary": "#8338EC",
+      
+      "success": "#06D6A0",
+      "warning": "#FFBE0B",
+      "error": "#FF006E",
+      
+      "background": "#FFFFFF",
+      "background-secondary": "#F8F8F8",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#1A1A2E",
+        "secondary": "#4A4A5A",
+        "muted": "#8A8A9A",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#1A1A2E",
+        "hover": "#1A1A2E",
+        "focus": "#FF006E"
+      }
+    },
+    
+    "shadow": {
+      "default": "4px 4px 0 #1A1A2E",
+      "sm": "2px 2px 0 #1A1A2E",
+      "md": "4px 4px 0 #1A1A2E",
+      "lg": "6px 6px 0 #1A1A2E",
+      "hover": "6px 6px 0 #1A1A2E"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'Space Grotesk', 'Archivo Black', -apple-system, sans-serif"
+      }
+    }
+  },
+  
+  "effects": {
+    "hardShadow": {
+      "enabled": true,
+      "offset": "4px",
+      "color": "#1A1A2E"
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "borderRadius": "0",
+      "border": "3px solid var(--color-border)",
+      "boxShadow": "var(--shadow-md)",
+      "hover": {
+        "transform": "translate(-2px, -2px)",
+        "boxShadow": "var(--shadow-lg)"
+      },
+      "active": {
+        "transform": "translate(2px, 2px)",
+        "boxShadow": "var(--shadow-sm)"
+      }
+    },
+    "Card": {
+      "borderRadius": "0",
+      "border": "3px solid var(--color-border)",
+      "boxShadow": "var(--shadow-md)"
+    },
+    "Form": {
+      "input": {
+        "borderRadius": "0",
+        "border": "3px solid var(--color-border)"
+      }
+    }
+  }
+}

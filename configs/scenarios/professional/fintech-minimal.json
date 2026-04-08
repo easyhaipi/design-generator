@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "fintech-minimal",
+  "category": "professional",
+  "name": "金融科技极简",
+  "description": "金融科技风格，专业简洁，数据驱动",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "4px",
+      "md": "6px",
+      "lg": "8px"
+    },
+    
+    "colors": {
+      "primary": "#0066CC",
+      "primary-hover": "#0052A3",
+      "primary-active": "#003D7A",
+      "primary-bg": "rgba(0, 102, 204, 0.08)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#1A1A2E",
+      "on-secondary": "#FFFFFF",
+      
+      "success": "#00A859",
+      "warning": "#FF9500",
+      "error": "#E53935",
+      
+      "background": "#FAFBFC",
+      "background-secondary": "#F5F6F7",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#1A1A2E",
+        "secondary": "#6B7280",
+        "muted": "#9CA3AF",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#E5E7EB",
+        "hover": "#D1D5DB",
+        "focus": "#0066CC"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 1px 2px rgba(0, 0, 0, 0.04)",
+      "md": "0 2px 4px rgba(0, 0, 0, 0.06)",
+      "lg": "0 4px 8px rgba(0, 0, 0, 0.08)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      }
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "fontWeight": "var(--font-semibold)",
+      "textTransform": "none"
+    },
+    "Card": {
+      "border": "1px solid var(--color-border)",
+      "boxShadow": "var(--shadow-sm)"
+    },
+    "DataDisplay": {
+      "table": {
+        "headerBackground": "var(--color-background-secondary)"
+      }
+    }
+  }
+}

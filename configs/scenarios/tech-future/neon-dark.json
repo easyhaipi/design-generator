@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "neon-dark",
+  "category": "tech-future",
+  "name": "霓虹深色",
+  "description": "霓虹灯效果，深色背景，现代科技感",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px"
+    },
+    
+    "colors": {
+      "primary": "#00D4FF",
+      "primary-hover": "#33DDFF",
+      "primary-active": "#00AACC",
+      "primary-bg": "rgba(0, 212, 255, 0.1)",
+      "on-primary": "#0D1117",
+      
+      "secondary": "#FF6B9D",
+      "secondary-hover": "#FF85AD",
+      "on-secondary": "#0D1117",
+      
+      "accent": "#A855F7",
+      
+      "success": "#22C55E",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      
+      "background": "#0D1117",
+      "background-secondary": "#161B22",
+      "surface": "#21262D",
+      "surface-elevated": "#30363D",
+      
+      "text": {
+        "primary": "#F0F6FC",
+        "secondary": "#8B949E",
+        "muted": "#484F58",
+        "inverse": "#0D1117"
+      },
+      
+      "border": {
+        "default": "#30363D",
+        "hover": "#484F58",
+        "focus": "#00D4FF"
+      }
+    },
+    
+    "shadow": {
+      "neon-blue": "0 0 20px rgba(0, 212, 255, 0.4)",
+      "neon-pink": "0 0 20px rgba(255, 107, 157, 0.4)",
+      "sm": "0 2px 8px rgba(0, 0, 0, 0.3)",
+      "md": "0 4px 16px rgba(0, 0, 0, 0.4)",
+      "lg": "0 8px 32px rgba(0, 0, 0, 0.5)"
+    }
+  },
+  
+  "effects": {
+    "neon": {
+      "enabled": true,
+      "blur": "20px",
+      "spread": "0"
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "primary": {
+        "default": {
+          "boxShadow": "var(--shadow-neon-blue)"
+        }
+      }
+    },
+    "Card": {
+      "border": "1px solid var(--color-border-default)",
+      "hover": {
+        "borderColor": "var(--color-primary)",
+        "boxShadow": "var(--shadow-neon-blue)"
+      }
+    }
+  }
+}

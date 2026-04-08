@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "aurora",
+  "category": "tech-future",
+  "name": "极光渐变",
+  "description": "极光色彩渐变，梦幻科技感",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px"
+    },
+    
+    "colors": {
+      "primary": "#8B5CF6",
+      "primary-hover": "#A78BFA",
+      "primary-active": "#7C3AED",
+      "primary-bg": "rgba(139, 92, 246, 0.1)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#06B6D4",
+      "on-secondary": "#FFFFFF",
+      
+      "accent": "#EC4899",
+      
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      
+      "background": "#0F0F23",
+      "background-secondary": "#1A1A2E",
+      "surface": "#16162A",
+      "surface-elevated": "#1E1E38",
+      
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "rgba(255, 255, 255, 0.7)",
+        "muted": "rgba(255, 255, 255, 0.4)",
+        "inverse": "#0F0F23"
+      },
+      
+      "border": {
+        "default": "rgba(139, 92, 246, 0.2)",
+        "hover": "rgba(139, 92, 246, 0.4)",
+        "focus": "#8B5CF6"
+      }
+    },
+    
+    "shadow": {
+      "aurora": "0 0 60px rgba(139, 92, 246, 0.3), 0 0 120px rgba(6, 182, 212, 0.2)",
+      "sm": "0 4px 12px rgba(0, 0, 0, 0.3)",
+      "md": "0 8px 24px rgba(0, 0, 0, 0.4)",
+      "lg": "0 16px 48px rgba(0, 0, 0, 0.5)"
+    }
+  },
+  
+  "effects": {
+    "aurora": {
+      "enabled": true,
+      "gradient": "linear-gradient(135deg, #8B5CF6, #06B6D4, #EC4899, #8B5CF6)",
+      "animation": "aurora-shift 8s ease infinite",
+      "backgroundSize": "400% 400%"
+    },
+    "gradientText": {
+      "enabled": true,
+      "gradient": "linear-gradient(90deg, #8B5CF6, #06B6D4, #EC4899)"
+    }
+  },
+  
+  "animations": {
+    "auroraShift": {
+      "keyframes": "aurora-shift",
+      "duration": "8s",
+      "timing": "ease",
+      "iteration": "infinite"
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "primary": {
+        "default": {
+          "background": "linear-gradient(135deg, #8B5CF6, #06B6D4)"
+        }
+      }
+    },
+    "Card": {
+      "border": "none",
+      "background": "rgba(22, 22, 42, 0.8)",
+      "backdropFilter": "blur(10px)",
+      "hover": {
+        "boxShadow": "var(--shadow-aurora)"
+      }
+    }
+  }
+}

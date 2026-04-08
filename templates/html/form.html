@@ -1,0 +1,93 @@
+<!-- Form Component Template -->
+
+<form class="form" {{#if id}}id="{{id}}"{{/if}} {{#if ariaLabelledby}}aria-labelledby="{{ariaLabelledby}}"{{/if}}>
+  {{#if title}}
+  <h2 class="form__title" id="{{titleId}}">{{title}}</h2>
+  {{/if}}
+  
+  {{#each fields}}
+  <div class="form-group form-group--{{this.size}}">
+    <label for="{{this.id}}" class="form-label">
+      {{this.label}}
+      {{#if this.required}}<span class="form-label__required" aria-hidden="true">*</span>{{/if}}
+    </label>
+    
+    {{#if (eq this.type 'textarea')}}
+    <textarea
+      id="{{this.id}}"
+      name="{{this.name}}"
+      class="form-textarea form-textarea--{{this.size}}"
+      placeholder="{{this.placeholder}}"
+      {{#if this.required}}required aria-required="true"{{/if}}
+      {{#if this.disabled}}disabled aria-disabled="true"{{/if}}
+      {{#if this.readonly}}readonly{{/if}}
+      {{#if this.maxLength}}maxlength="{{this.maxLength}}"{{/if}}
+      {{#if this.error}}aria-invalid="true" aria-describedby="{{this.id}}-error"{{/if}}
+    >{{this.value}}</textarea>
+    {{else if (eq this.type 'select')}}
+    <select
+      id="{{this.id}}"
+      name="{{this.name}}"
+      class="form-select form-select--{{this.size}}"
+      {{#if this.required}}required aria-required="true"{{/if}}
+      {{#if this.disabled}}disabled aria-disabled="true"{{/if}}
+    >
+      {{#each this.options}}
+      <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+    {{else}}
+    <input
+      type="{{this.type}}"
+      id="{{this.id}}"
+      name="{{this.name}}"
+      class="form-input form-input--{{this.size}}"
+      placeholder="{{this.placeholder}}"
+      value="{{this.value}}"
+      {{#if this.required}}required aria-required="true"{{/if}}
+      {{#if this.disabled}}disabled aria-disabled="true"{{/if}}
+      {{#if this.readonly}}readonly{{/if}}
+      {{#if this.minLength}}minlength="{{this.minLength}}"{{/if}}
+      {{#if this.maxLength}}maxlength="{{this.maxLength}}"{{/if}}
+      {{#if this.pattern}}pattern="{{this.pattern}}"{{/if}}
+      {{#if this.autocomplete}}autocomplete="{{this.autocomplete}}"{{/if}}
+      {{#if this.error}}aria-invalid="true" aria-describedby="{{this.id}}-error"{{/if}}
+    >
+    {{/if}}
+    
+    {{#if this.hint}}
+    <span class="form-hint" id="{{this.id}}-hint">{{this.hint}}</span>
+    {{/if}}
+    
+    {{#if this.error}}
+    <span class="form-error" id="{{this.id}}-error" role="alert">{{this.error}}</span>
+    {{/if}}
+  </div>
+  {{/each}}
+  
+  <div class="form__actions">
+    {{actions}}
+  </div>
+</form>
+
+<!--
+Usage:
+  id: string
+  title: string
+  fields: array of field objects
+  actions: HTML string
+  
+Field object:
+  type: text | email | password | number | tel | url | textarea | select
+  id: string
+  name: string
+  label: string
+  placeholder: string
+  value: string
+  required: boolean
+  disabled: boolean
+  readonly: boolean
+  size: sm | md | lg
+  hint: string
+  error: string
+-->

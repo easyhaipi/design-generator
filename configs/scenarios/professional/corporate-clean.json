@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "corporate-clean",
+  "category": "professional",
+  "name": "企业简洁",
+  "description": "企业简洁风格，干净专业",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "2px",
+      "md": "4px",
+      "lg": "6px"
+    },
+    
+    "colors": {
+      "primary": "#1E40AF",
+      "primary-hover": "#1E3A8A",
+      "primary-active": "#172554",
+      "primary-bg": "rgba(30, 64, 175, 0.08)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#374151",
+      "on-secondary": "#FFFFFF",
+      
+      "success": "#059669",
+      "warning": "#D97706",
+      "error": "#DC2626",
+      
+      "background": "#FFFFFF",
+      "background-secondary": "#F9FAFB",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#111827",
+        "secondary": "#4B5563",
+        "muted": "#9CA3AF",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#E5E7EB",
+        "hover": "#D1D5DB",
+        "focus": "#1E40AF"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 1px 2px rgba(0, 0, 0, 0.05)",
+      "md": "0 1px 3px rgba(0, 0, 0, 0.1)",
+      "lg": "0 4px 6px rgba(0, 0, 0, 0.1)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'IBM Plex Sans', -apple-system, sans-serif"
+      }
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "textTransform": "none",
+      "letterSpacing": "normal"
+    },
+    "Card": {
+      "border": "1px solid var(--color-border)"
+    }
+  }
+}

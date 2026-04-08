@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "glassmorphism",
+  "category": "modern-standard",
+  "name": "毛玻璃拟态",
+  "description": "毛玻璃效果，半透明模糊背景",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "colors": {
+      "primary": "#6366F1",
+      "primary-hover": "#4F46E5",
+      "primary-active": "#4338CA",
+      "primary-bg": "rgba(99, 102, 241, 0.2)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#8B5CF6",
+      "on-secondary": "#FFFFFF",
+      
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      
+      "background": "#F0F4F8",
+      "background-secondary": "rgba(255, 255, 255, 0.25)",
+      "surface": "rgba(255, 255, 255, 0.7)",
+      "surface-elevated": "rgba(255, 255, 255, 0.85)",
+      
+      "text": {
+        "primary": "#1E293B",
+        "secondary": "#475569",
+        "muted": "#94A3B8",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "rgba(255, 255, 255, 0.3)",
+        "hover": "rgba(255, 255, 255, 0.5)",
+        "focus": "#6366F1"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 4px 6px rgba(0, 0, 0, 0.05)",
+      "md": "0 8px 32px rgba(0, 0, 0, 0.08)",
+      "lg": "0 16px 48px rgba(0, 0, 0, 0.12)"
+    }
+  },
+  
+  "effects": {
+    "glass": {
+      "enabled": true,
+      "backdropFilter": "blur(16px)",
+      "webkitBackdropFilter": "blur(16px)",
+      "background": "rgba(255, 255, 255, 0.7)",
+      "border": "1px solid rgba(255, 255, 255, 0.3)"
+    }
+  },
+  
+  "componentOverrides": {
+    "Card": {
+      "background": "rgba(255, 255, 255, 0.7)",
+      "backdropFilter": "blur(16px)",
+      "webkitBackdropFilter": "blur(16px)",
+      "border": "1px solid rgba(255, 255, 255, 0.3)"
+    },
+    "Button": {
+      "background": "rgba(255, 255, 255, 0.5)",
+      "backdropFilter": "blur(8px)"
+    },
+    "Navigation": {
+      "navbar": {
+        "background": "rgba(255, 255, 255, 0.7)",
+        "backdropFilter": "blur(16px)"
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="金融科技仪表盘 - 极简专业风格">
+  <title>金融科技仪表盘</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav aria-label="主导航">
+        <ul style="list-style: none;">
+          <li><a href="#" style="display: block; padding: 12px; color: var(--color-primary); font-weight: 500;">概览</a></li>
+          <li><a href="#" style="display: block; padding: 12px; color: var(--color-text-secondary);">交易</a></li>
+          <li><a href="#" style="display: block; padding: 12px; color: var(--color-text-secondary);">分析</a></li>
+          <li><a href="#" style="display: block; padding: 12px; color: var(--color-text-secondary);">设置</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Header -->
+      <header class="header">
+        <div>
+          <h1 style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold);">仪表盘</h1>
+          <p style="color: var(--color-text-secondary);">欢迎回来，张先生</p>
+        </div>
+        <button class="button button--primary button--md">
+          新建交易
+        </button>
+      </header>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid" aria-label="统计数据">
+        <div class="stat-card">
+          <p class="stat-card__label">总资产</p>
+          <p class="stat-card__value">¥1,234,567</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-card__label">本月收入</p>
+          <p class="stat-card__value" style="color: var(--color-success);">+¥45,678</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-card__label">本月支出</p>
+          <p class="stat-card__value" style="color: var(--color-error);">-¥23,456</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-card__label">投资收益</p>
+          <p class="stat-card__value" style="color: var(--color-primary);">+12.5%</p>
+        </div>
+      </section>
+
+      <!-- Chart -->
+      <section class="chart-container" aria-label="资产趋势图">
+        <h2 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-4);">资产趋势</h2>
+        <div style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary);">
+          [图表区域 - 可集成 ECharts/Chart.js]
+        </div>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section class="table-container" aria-label="最近交易">
+        <div style="padding: var(--spacing-4); border-bottom: 1px solid var(--color-border);">
+          <h2 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold);">最近交易</h2>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>描述</th>
+              <th>类别</th>
+              <th style="text-align: right;">金额</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2024-01-15</td>
+              <td>工资收入</td>
+              <td><span style="padding: 4px 8px; background: var(--color-success); color: white; border-radius: var(--radius-sm); font-size: var(--font-size-xs);">收入</span></td>
+              <td style="text-align: right; color: var(--color-success);">+¥25,000.00</td>
+            </tr>
+            <tr>
+              <td>2024-01-14</td>
+              <td>超市购物</td>
+              <td><span style="padding: 4px 8px; background: var(--color-warning); color: white; border-radius: var(--radius-sm); font-size: var(--font-size-xs);">消费</span></td>
+              <td style="text-align: right; color: var(--color-error);">-¥356.80</td>
+            </tr>
+            <tr>
+              <td>2024-01-13</td>
+              <td>投资收益</td>
+              <td><span style="padding: 4px 8px; background: var(--color-primary); color: white; border-radius: var(--radius-sm); font-size: var(--font-size-xs);">投资</span></td>
+              <td style="text-align: right; color: var(--color-success);">+¥1,234.56</td>
+            </tr>
+            <tr>
+              <td>2024-01-12</td>
+              <td>餐饮消费</td>
+              <td><span style="padding: 4px 8px; background: var(--color-warning); color: white; border-radius: var(--radius-sm); font-size: var(--font-size-xs);">消费</span></td>
+              <td style="text-align: right; color: var(--color-error);">-¥128.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

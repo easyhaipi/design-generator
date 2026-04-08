@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "cyberpunk",
+  "category": "tech-future",
+  "name": "赛博朋克",
+  "description": "霓虹灯光、锐利边角、未来科技感",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "none": "0",
+      "xs": "0",
+      "sm": "0",
+      "md": "2px",
+      "lg": "2px",
+      "xl": "4px"
+    },
+    
+    "shadow": {
+      "glow-primary": "0 0 20px rgba(0, 255, 255, 0.5)",
+      "glow-secondary": "0 0 20px rgba(255, 0, 255, 0.5)",
+      "glow-accent": "0 0 20px rgba(255, 255, 0, 0.5)",
+      "neon-text": "0 0 10px currentColor",
+      "sm": "0 0 10px rgba(0, 255, 255, 0.3)",
+      "md": "0 0 20px rgba(0, 255, 255, 0.4)",
+      "lg": "0 0 30px rgba(0, 255, 255, 0.5)"
+    },
+    
+    "colors": {
+      "primary": "#00FFFF",
+      "primary-hover": "#33FFFF",
+      "primary-active": "#00CCCC",
+      "primary-bg": "rgba(0, 255, 255, 0.1)",
+      "primary-bg-active": "rgba(0, 255, 255, 0.2)",
+      "on-primary": "#0A0A0F",
+      
+      "secondary": "#FF00FF",
+      "secondary-hover": "#FF33FF",
+      "secondary-active": "#CC00CC",
+      "secondary-bg": "rgba(255, 0, 255, 0.1)",
+      "on-secondary": "#0A0A0F",
+      
+      "accent": "#FFFF00",
+      "accent-hover": "#FFFF33",
+      "accent-active": "#CCCC00",
+      
+      "success": "#00FF88",
+      "warning": "#FFAA00",
+      "error": "#FF0044",
+      
+      "background": "#0A0A0F",
+      "background-secondary": "#12121A",
+      "surface": "#1A1A2E",
+      "surface-elevated": "#252540",
+      
+      "text": {
+        "primary": "#E0E0E0",
+        "secondary": "#A0A0A0",
+        "muted": "#606060",
+        "inverse": "#0A0A0F"
+      },
+      
+      "border": {
+        "default": "rgba(0, 255, 255, 0.2)",
+        "hover": "rgba(0, 255, 255, 0.5)",
+        "focus": "#00FFFF"
+      }
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'Orbitron', 'Rajdhani', 'Share Tech', sans-serif",
+        "mono": "'Share Tech Mono', 'JetBrains Mono', monospace"
+      },
+      "letterSpacing": {
+        "wide": "0.1em",
+        "wider": "0.2em"
+      }
+    }
+  },
+  
+  "effects": {
+    "glow": {
+      "enabled": true,
+      "intensity": "medium",
+      "color": "primary"
+    },
+    "glitch": {
+      "enabled": true,
+      "intensity": "low"
+    },
+    "scanline": {
+      "enabled": true,
+      "opacity": 0.03
+    },
+    "gradientBorder": {
+      "enabled": true,
+      "colors": ["var(--color-primary)", "var(--color-secondary)"]
+    }
+  },
+  
+  "animations": {
+    "glowPulse": {
+      "keyframes": "glow-pulse",
+      "duration": "2s",
+      "timing": "ease-in-out",
+      "iteration": "infinite"
+    },
+    "flicker": {
+      "keyframes": "flicker",
+      "duration": "0.15s",
+      "timing": "linear"
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "borderWidth": "2px",
+      "textTransform": "uppercase",
+      "letterSpacing": "var(--letter-spacing-wider)",
+      "default": {
+        "borderColor": "var(--color-primary)"
+      },
+      "hover": {
+        "boxShadow": "var(--shadow-glow-primary)",
+        "textShadow": "var(--shadow-neon-text)"
+      }
+    },
+    "Card": {
+      "borderWidth": "1px",
+      "borderColor": "var(--color-border-default)",
+      "background": "var(--color-surface)",
+      "hover": {
+        "borderColor": "var(--color-border-hover)",
+        "boxShadow": "var(--shadow-glow-primary)"
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "gamified",
+  "category": "playful",
+  "name": "游戏化",
+  "description": "游戏化风格，趣味互动",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px"
+    },
+    
+    "colors": {
+      "primary": "#6C5CE7",
+      "primary-hover": "#5B4BD5",
+      "primary-active": "#4A3BC3",
+      "primary-bg": "rgba(108, 92, 231, 0.15)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#00CEC9",
+      "on-secondary": "#FFFFFF",
+      
+      "accent": "#FDCB6E",
+      "on-accent": "#2D3436",
+      
+      "success": "#00B894",
+      "warning": "#FDCB6E",
+      "error": "#E17055",
+      
+      "xp": "#FDCB6E",
+      "level": "#00CEC9",
+      "achievement": "#E84393",
+      
+      "background": "#1A1A2E",
+      "background-secondary": "#16213E",
+      "surface": "#0F3460",
+      "surface-elevated": "#1A4B8C",
+      
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "#DFE6E9",
+        "muted": "#B2BEC3",
+        "inverse": "#1A1A2E"
+      },
+      
+      "border": {
+        "default": "#2D3436",
+        "hover": "#636E72",
+        "focus": "#6C5CE7"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 2px 8px rgba(0, 0, 0, 0.3)",
+      "md": "0 4px 16px rgba(0, 0, 0, 0.4)",
+      "lg": "0 8px 32px rgba(0, 0, 0, 0.5)",
+      "glow": "0 0 20px rgba(108, 92, 231, 0.5)"
+    }
+  },
+  
+  "effects": {
+    "progressBar": {
+      "animated": true,
+      "gradient": "linear-gradient(90deg, #6C5CE7, #00CEC9)"
+    },
+    "badge": {
+      "shine": true
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "hover": {
+        "transform": "scale(1.05)"
+      },
+      "active": {
+        "transform": "scale(0.95)"
+      }
+    },
+    "Card": {
+      "border": "2px solid var(--color-border)",
+      "hover": {
+        "transform": "translateY(-4px)",
+        "boxShadow": "var(--shadow-glow)"
+      }
+    },
+    "DataDisplay": {
+      "progress": {
+        "background": "var(--color-gradient-primary)",
+        "animated": true
+      }
+    }
+  }
+}

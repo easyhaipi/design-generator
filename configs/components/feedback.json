@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L2",
+  "component": "Feedback",
+  "description": "反馈组件规范，定义提示、弹窗等",
+  
+  "alert": {
+    "base": {
+      "display": "flex",
+      "alignItems": "flex-start",
+      "gap": "var(--spacing-3)",
+      "padding": "var(--spacing-4)",
+      "borderRadius": "var(--radius-md)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+    },
+    "variants": {
+      "info": {
+        "background": "var(--color-primary-bg)",
+        "borderColor": "var(--color-primary)",
+        "color": "var(--color-primary)"
+      },
+      "success": {
+        "background": "rgba(16, 185, 129, 0.1)",
+        "borderColor": "var(--color-success)",
+        "color": "var(--color-success)"
+      },
+      "warning": {
+        "background": "rgba(245, 158, 11, 0.1)",
+        "borderColor": "var(--color-warning)",
+        "color": "var(--color-warning)"
+      },
+      "error": {
+        "background": "rgba(239, 68, 68, 0.1)",
+        "borderColor": "var(--color-error)",
+        "color": "var(--color-error)"
+      }
+    },
+    "title": {
+      "fontWeight": "var(--font-semibold)",
+      "marginBottom": "var(--spacing-1)"
+    },
+    "description": {
+      "color": "var(--color-text-secondary)"
+    }
+  },
+  
+  "toast": {
+    "base": {
+      "display": "flex",
+      "alignItems": "center",
+      "gap": "var(--spacing-3)",
+      "padding": "var(--spacing-3) var(--spacing-4)",
+      "background": "var(--color-text-primary)",
+      "color": "var(--color-text-inverse)",
+      "borderRadius": "var(--radius-md)",
+      "boxShadow": "var(--shadow-lg)",
+      "minWidth": "288px",
+      "maxWidth": "568px"
+    },
+    "position": {
+      "top": "var(--spacing-4)",
+      "right": "var(--spacing-4)",
+      "zIndex": "var(--z-index-tooltip)"
+    }
+  },
+  
+  "modal": {
+    "backdrop": {
+      "position": "fixed",
+      "inset": "0",
+      "background": "rgba(0, 0, 0, 0.5)",
+      "zIndex": "var(--z-index-modal-backdrop)"
+    },
+    "container": {
+      "position": "fixed",
+      "top": "50%",
+      "left": "50%",
+      "transform": "translate(-50%, -50%)",
+      "background": "var(--color-surface)",
+      "borderRadius": "var(--radius-xl)",
+      "boxShadow": "var(--shadow-2xl)",
+      "maxWidth": "90vw",
+      "maxHeight": "90vh",
+      "overflow": "auto",
+      "zIndex": "var(--z-index-modal)"
+    },
+    "header": {
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "space-between",
+      "padding": "var(--spacing-4) var(--spacing-6)",
+      "borderBottom": "1px solid var(--color-border)"
+    },
+    "title": {
+      "fontSize": "var(--font-size-lg)",
+      "fontWeight": "var(--font-semibold)",
+      "color": "var(--color-text-primary)"
+    },
+    "body": {
+      "padding": "var(--spacing-6)"
+    },
+    "footer": {
+      "display": "flex",
+      "justifyContent": "flex-end",
+      "gap": "var(--spacing-3)",
+      "padding": "var(--spacing-4) var(--spacing-6)",
+      "borderTop": "1px solid var(--color-border)"
+    }
+  },
+  
+  "progress": {
+    "base": {
+      "width": "100%",
+      "height": "4px",
+      "background": "var(--color-background-secondary)",
+      "borderRadius": "var(--radius-full)",
+      "overflow": "hidden"
+    },
+    "bar": {
+      "height": "100%",
+      "background": "var(--color-primary)",
+      "borderRadius": "var(--radius-full)",
+      "transition": "width var(--duration-normal) var(--easing-ease-out)"
+    }
+  },
+  
+  "spinner": {
+    "base": {
+      "width": "24px",
+      "height": "24px",
+      "border": "2px solid var(--color-primary-bg)",
+      "borderTopColor": "var(--color-primary)",
+      "borderRadius": "var(--radius-full)",
+      "animation": "spin 0.6s linear infinite"
+    },
+    "sizes": {
+      "sm": {
+        "width": "16px",
+        "height": "16px",
+        "borderWidth": "2px"
+      },
+      "md": {
+        "width": "24px",
+        "height": "24px",
+        "borderWidth": "2px"
+      },
+      "lg": {
+        "width": "32px",
+        "height": "32px",
+        "borderWidth": "3px"
+      }
+    }
+  },
+  
+  "skeleton": {
+    "base": {
+      "background": "linear-gradient(90deg, var(--color-background-secondary) 25%, var(--color-surface) 50%, var(--color-background-secondary) 75%)",
+      "backgroundSize": "200% 100%",
+      "animation": "skeleton-loading 1.5s infinite",
+      "borderRadius": "var(--radius-md)"
+    }
+  },
+  
+  "accessibility": {
+    "alertRole": true,
+    "modalFocus": true,
+    "escapeToClose": true,
+    "progressAnnouncement": true
+  },
+  
+  "forbidden": [
+    "modal-without-backdrop",
+    "toast-without-dismiss",
+    "progress-without-label"
+  ]
+}

@@ -1,0 +1,39 @@
+<!-- Card Component Template -->
+
+<article class="card card--{{variant}} card--{{size}}" {{#if ariaLabelledby}}aria-labelledby="{{ariaLabelledby}}"{{/if}}>
+  {{#if image}}
+  <div class="card__media">
+    <img src="{{image.src}}" alt="{{image.alt}}" class="card__image">
+  </div>
+  {{/if}}
+  
+  <header class="card__header">
+    {{#if title}}
+    <h3 class="card__title" id="{{titleId}}">{{title}}</h3>
+    {{/if}}
+    {{#if subtitle}}
+    <p class="card__subtitle">{{subtitle}}</p>
+    {{/if}}
+  </header>
+  
+  <div class="card__body">
+    {{content}}
+  </div>
+  
+  {{#if actions}}
+  <footer class="card__footer">
+    {{actions}}
+  </footer>
+  {{/if}}
+</article>
+
+<!--
+Usage:
+  variant: default | outlined | elevated
+  size: sm | md | lg
+  image: { src: string, alt: string }
+  title: string
+  subtitle: string
+  content: string
+  actions: HTML string
+-->

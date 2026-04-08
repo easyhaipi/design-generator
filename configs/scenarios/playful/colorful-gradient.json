@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "colorful-gradient",
+  "category": "playful",
+  "name": "多彩渐变",
+  "description": "多彩渐变风格，活力四射",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "sm": "8px",
+      "md": "12px",
+      "lg": "20px",
+      "xl": "28px",
+      "full": "9999px"
+    },
+    
+    "colors": {
+      "primary": "#FF6B6B",
+      "primary-hover": "#FF5252",
+      "primary-active": "#E53935",
+      "primary-bg": "rgba(255, 107, 107, 0.1)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#4ECDC4",
+      "on-secondary": "#FFFFFF",
+      
+      "accent": "#FFE66D",
+      "on-accent": "#1A1A2E",
+      
+      "success": "#00C853",
+      "warning": "#FFB300",
+      "error": "#FF5252",
+      
+      "background": "#FFFFFF",
+      "background-secondary": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#2D3436",
+        "secondary": "#636E72",
+        "muted": "#B2BEC3",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#E0E0E0",
+        "hover": "#BDBDBD",
+        "focus": "#FF6B6B"
+      },
+      
+      "gradient": {
+        "primary": "linear-gradient(135deg, #FF6B6B, #4ECDC4)",
+        "secondary": "linear-gradient(135deg, #A8E6CF, #DCEDC1)",
+        "accent": "linear-gradient(135deg, #FFE66D, #FF6B6B)"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 2px 8px rgba(255, 107, 107, 0.15)",
+      "md": "0 4px 16px rgba(255, 107, 107, 0.2)",
+      "lg": "0 8px 32px rgba(255, 107, 107, 0.25)"
+    }
+  },
+  
+  "effects": {
+    "gradient": {
+      "enabled": true,
+      "animated": true,
+      "animation": "gradient-shift 3s ease infinite"
+    }
+  },
+  
+  "componentOverrides": {
+    "Button": {
+      "primary": {
+        "default": {
+          "background": "var(--color-gradient-primary)",
+          "border": "none"
+        }
+      }
+    },
+    "Card": {
+      "borderRadius": "var(--radius-xl)",
+      "border": "none",
+      "boxShadow": "var(--shadow-md)"
+    }
+  }
+}

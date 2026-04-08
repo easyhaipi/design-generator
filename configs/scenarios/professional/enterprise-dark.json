@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L3",
+  "scenario": "enterprise-dark",
+  "category": "professional",
+  "name": "企业级深色",
+  "description": "企业级深色主题，专业稳重",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "colors": {
+      "primary": "#3B82F6",
+      "primary-hover": "#2563EB",
+      "primary-active": "#1D4ED8",
+      "primary-bg": "rgba(59, 130, 246, 0.15)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#6366F1",
+      "on-secondary": "#FFFFFF",
+      
+      "success": "#22C55E",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      
+      "background": "#0F172A",
+      "background-secondary": "#1E293B",
+      "surface": "#1E293B",
+      "surface-elevated": "#334155",
+      
+      "text": {
+        "primary": "#F8FAFC",
+        "secondary": "#94A3B8",
+        "muted": "#64748B",
+        "inverse": "#0F172A"
+      },
+      
+      "border": {
+        "default": "#334155",
+        "hover": "#475569",
+        "focus": "#3B82F6"
+      }
+    },
+    
+    "shadow": {
+      "sm": "0 1px 2px rgba(0, 0, 0, 0.3)",
+      "md": "0 4px 6px rgba(0, 0, 0, 0.4)",
+      "lg": "0 10px 15px rgba(0, 0, 0, 0.5)"
+    }
+  },
+  
+  "componentOverrides": {
+    "Card": {
+      "background": "var(--color-surface)",
+      "border": "1px solid var(--color-border)"
+    },
+    "Navigation": {
+      "sidebar": {
+        "background": "var(--color-background)"
+      }
+    }
+  }
+}

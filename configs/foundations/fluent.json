@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "layer": "L1",
+  "name": "fluent",
+  "description": "Microsoft Fluent Design 2 基础配置",
+  "extends": "foundations/base.json",
+  
+  "overrides": {
+    "radius": {
+      "none": "0",
+      "xs": "2px",
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "xl": "16px",
+      "2xl": "24px",
+      "full": "9999px"
+    },
+    
+    "shadow": {
+      "none": "none",
+      "xs": "0 1.6px 3.6px 0 rgba(0,0,0,0.132), 0 0.3px 0.9px 0 rgba(0,0,0,0.108)",
+      "sm": "0 3.2px 7.2px 0 rgba(0,0,0,0.132), 0 0.6px 1.8px 0 rgba(0,0,0,0.108)",
+      "md": "0 6.4px 14.4px 0 rgba(0,0,0,0.132), 0 1.2px 3.6px 0 rgba(0,0,0,0.108)",
+      "lg": "0 8px 16px 0 rgba(0,0,0,0.14), 0 0 4px 0 rgba(0,0,0,0.12)",
+      "xl": "0 25.6px 57.6px 0 rgba(0,0,0,0.22), 0 4.8px 14.4px 0 rgba(0,0,0,0.18)"
+    },
+    
+    "typography": {
+      "fontFamily": {
+        "sans": "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
+        "serif": "Georgia, Cambria, 'Times New Roman', Times, serif",
+        "mono": "Consolas, 'Courier New', Courier, monospace"
+      }
+    },
+    
+    "animation": {
+      "duration": {
+        "fast": "100ms",
+        "normal": "200ms",
+        "slow": "300ms",
+        "slower": "500ms"
+      },
+      "easing": {
+        "linear": "linear",
+        "easeIn": "cubic-bezier(0.1, 0.9, 0.2, 1)",
+        "easeOut": "cubic-bezier(0.1, 0, 0.1, 1)",
+        "easeInOut": "cubic-bezier(0.1, 0.9, 0.2, 1)"
+      }
+    },
+    
+    "colors": {
+      "primary": "#0078D4",
+      "primary-hover": "#106EBE",
+      "primary-active": "#005A9E",
+      "primary-bg": "rgba(0, 120, 212, 0.1)",
+      "on-primary": "#FFFFFF",
+      
+      "secondary": "#6B69D6",
+      "secondary-hover": "#5A58C5",
+      "on-secondary": "#FFFFFF",
+      
+      "success": "#107C10",
+      "warning": "#FF8C00",
+      "error": "#D13438",
+      
+      "background": "#FFFFFF",
+      "background-secondary": "#FAF9F8",
+      "surface": "#FFFFFF",
+      "surface-elevated": "#FFFFFF",
+      
+      "text": {
+        "primary": "#201F1E",
+        "secondary": "#605E5C",
+        "muted": "#8A8886",
+        "inverse": "#FFFFFF"
+      },
+      
+      "border": {
+        "default": "#D2D0CE",
+        "hover": "#8A8886",
+        "focus": "#0078D4"
+      }
+    }
+  }
+}
