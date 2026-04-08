@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="活动运营平台驾驶舱 - 数据概览与活动管理">
+  <title>活动运营平台驾驶舱</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <div class="sidebar__logo-icon">A</div>
+        <span class="sidebar__logo-text">活动运营</span>
+      </div>
+      
+      <nav class="sidebar__nav" aria-label="主导航">
+        <div class="nav-section">
+          <div class="nav-section__title">概览</div>
+          <a href="#" class="nav-item nav-item--active">
+            <span class="nav-item__icon">📊</span>
+            数据驾驶舱
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">📈</span>
+            数据分析
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">📋</span>
+            数据报表
+          </a>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section__title">活动管理</div>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">🎯</span>
+            活动列表
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">➕</span>
+            创建活动
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">🏷️</span>
+            活动模板
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">⏰</span>
+            活动排期
+          </a>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section__title">运营工具</div>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">🎁</span>
+            奖品管理
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">👥</span>
+            用户分群
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">📧</span>
+            消息推送
+          </a>
+        </div>
+        
+        <div class="nav-section">
+          <div class="nav-section__title">系统</div>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">⚙️</span>
+            系统设置
+          </a>
+          <a href="#" class="nav-item">
+            <span class="nav-item__icon">👤</span>
+            账号管理
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Header -->
+      <header class="header">
+        <h1 class="header__title">数据驾驶舱</h1>
+        <div class="header__actions">
+          <div class="search-input">
+            <span class="search-input__icon">🔍</span>
+            <input type="text" placeholder="搜索活动、数据..." aria-label="搜索">
+          </div>
+          <button class="button button--primary button--sm" onclick="showToast('创建活动功能开发中...')">
+            ➕ 创建活动
+          </button>
+          <div class="avatar" title="管理员">管</div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="content">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label class="filter-label">时间范围</label>
+            <div class="date-picker">
+              <input type="date" class="date-picker__input" value="2024-01-01" aria-label="开始日期">
+              <span>至</span>
+              <input type="date" class="date-picker__input" value="2024-01-31" aria-label="结束日期">
+            </div>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">活动类型</label>
+            <select class="filter-select" aria-label="活动类型">
+              <option value="">全部类型</option>
+              <option value="promotion">促销活动</option>
+              <option value="lottery">抽奖活动</option>
+              <option value="signin">签到活动</option>
+              <option value="invite">邀请活动</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">活动状态</label>
+            <select class="filter-select" aria-label="活动状态">
+              <option value="">全部状态</option>
+              <option value="running">进行中</option>
+              <option value="pending">待审核</option>
+              <option value="ended">已结束</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-label">渠道</label>
+            <select class="filter-select" aria-label="渠道来源">
+              <option value="">全部渠道</option>
+              <option value="app">APP</option>
+              <option value="web">网页</option>
+              <option value="miniprogram">小程序</option>
+            </select>
+          </div>
+          
+          <div class="filter-divider"></div>
+          
+          <div class="filter-actions">
+            <button class="button button--secondary button--sm" onclick="resetFilters()">🔄 重置</button>
+            <button class="button button--primary button--sm" onclick="applyFilters()">🔍 筛选</button>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <section class="stats-grid" aria-label="核心指标">
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <div class="stat-card__icon stat-card__icon--primary">🎯</div>
+              <div class="stat-card__trend stat-card__trend--up">↑ 12.5%</div>
+            </div>
+            <div class="stat-card__value">128</div>
+            <div class="stat-card__label">进行中活动</div>
+            <div class="mini-chart">
+              <div class="mini-chart__bar" style="height: 40%"></div>
+              <div class="mini-chart__bar" style="height: 55%"></div>
+              <div class="mini-chart__bar" style="height: 45%"></div>
+              <div class="mini-chart__bar" style="height: 70%"></div>
+              <div class="mini-chart__bar" style="height: 60%"></div>
+              <div class="mini-chart__bar" style="height: 80%"></div>
+              <div class="mini-chart__bar" style="height: 75%"></div>
+              <div class="mini-chart__bar" style="height: 90%"></div>
+              <div class="mini-chart__bar" style="height: 85%"></div>
+              <div class="mini-chart__bar" style="height: 95%"></div>
+            </div>
+          </article>
+          
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <div class="stat-card__icon stat-card__icon--success">👥</div>
+              <div class="stat-card__trend stat-card__trend--up">↑ 23.8%</div>
+            </div>
+            <div class="stat-card__value">1.2M</div>
+            <div class="stat-card__label">参与用户数</div>
+            <div class="mini-chart">
+              <div class="mini-chart__bar" style="height: 30%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 45%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 50%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 65%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 55%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 75%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 70%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 85%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 80%; background: var(--color-success-bg)"></div>
+              <div class="mini-chart__bar" style="height: 100%; background: var(--color-success)"></div>
+            </div>
+          </article>
+          
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <div class="stat-card__icon stat-card__icon--warning">💰</div>
+              <div class="stat-card__trend stat-card__trend--up">↑ 8.3%</div>
+            </div>
+            <div class="stat-card__value">¥86.5W</div>
+            <div class="stat-card__label">活动预算</div>
+            <div class="progress" style="margin-top: var(--spacing-3)">
+              <div class="progress__bar progress__bar--warning" style="width: 72%"></div>
+            </div>
+            <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-top: var(--spacing-2)">
+              已使用 ¥62.3W / 总预算 ¥86.5W
+            </div>
+          </article>
+          
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <div class="stat-card__icon stat-card__icon--info">📊</div>
+              <div class="stat-card__trend stat-card__trend--down">↓ 2.1%</div>
+            </div>
+            <div class="stat-card__value">68.5%</div>
+            <div class="stat-card__label">转化率</div>
+            <div class="progress" style="margin-top: var(--spacing-3)">
+              <div class="progress__bar progress__bar--primary" style="width: 68.5%"></div>
+            </div>
+            <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-top: var(--spacing-2)">
+              较上月下降 2.1%
+            </div>
+          </article>
+        </section>
+
+        <!-- Charts Row 1 - Trend Chart -->
+        <section class="charts-grid" aria-label="趋势图表">
+          <div class="chart-card chart-card--full">
+            <div class="chart-card__header">
+              <h3 class="chart-card__title">📈 活动参与趋势</h3>
+              <div class="chart-card__actions">
+                <button class="button button--ghost button--sm chart-range-btn" data-range="today">今日</button>
+                <button class="button button--secondary button--sm chart-range-btn active" data-range="week">本周</button>
+                <button class="button button--ghost button--sm chart-range-btn" data-range="month">本月</button>
+                <button class="button button--ghost button--sm chart-range-btn" data-range="quarter">本季度</button>
+              </div>
+            </div>
+            <div class="chart-card__body chart-card__body--large" id="trend-chart">
+              <div style="width: 100%; height: 100%; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-2);">
+                <div style="display: flex; justify-content: space-between; font-size: var(--font-size-xs); color: var(--color-text-tertiary);">
+                  <span>1日</span><span>5日</span><span>10日</span><span>15日</span><span>20日</span><span>25日</span><span>31日</span>
+                </div>
+                <div style="flex: 1; display: flex; align-items: flex-end; gap: 4px; padding: 0 var(--spacing-2);">
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 45%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 52%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 48%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 65%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 72%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 68%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 85%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 78%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 92%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 88%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 95%; border-radius: 4px 4px 0 0;"></div>
+                  <div style="flex: 1; background: linear-gradient(to top, var(--color-primary), rgba(37,99,235,0.2)); height: 100%; border-radius: 4px 4px 0 0;"></div>
+                </div>
+                <div style="display: flex; gap: var(--spacing-4); font-size: var(--font-size-sm); padding: 0 var(--spacing-2);">
+                  <div style="display: flex; align-items: center; gap: var(--spacing-1);">
+                    <span style="display: inline-block; width: 12px; height: 12px; background: var(--color-primary); border-radius: 2px;"></span>
+                    <span>参与人数</span>
+                  </div>
+                  <div style="color: var(--color-text-secondary);">峰值: 125,680 (1月31日)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row 2 - Distribution Charts -->
+        <section class="charts-grid charts-grid--3col" aria-label="分布图表">
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <h3 class="chart-card__title">🥧 活动类型分布</h3>
+            </div>
+            <div class="chart-card__body" style="align-items: flex-start; padding: var(--spacing-2);">
+              <div style="width: 100%; display: flex; flex-direction: column; gap: var(--spacing-3);">
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <div style="width: 12px; height: 12px; background: var(--color-primary); border-radius: 2px; flex-shrink: 0;"></div>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">促销活动</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600;">35%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <div style="width: 12px; height: 12px; background: var(--color-secondary); border-radius: 2px; flex-shrink: 0;"></div>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">抽奖活动</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600;">28%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <div style="width: 12px; height: 12px; background: var(--color-success); border-radius: 2px; flex-shrink: 0;"></div>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">签到活动</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600;">20%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <div style="width: 12px; height: 12px; background: var(--color-warning); border-radius: 2px; flex-shrink: 0;"></div>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">邀请活动</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600;">12%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <div style="width: 12px; height: 12px; background: var(--color-info); border-radius: 2px; flex-shrink: 0;"></div>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">会员活动</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600;">5%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <h3 class="chart-card__title">📱 渠道来源分布</h3>
+            </div>
+            <div class="chart-card__body" style="align-items: flex-start; padding: var(--spacing-2);">
+              <div style="width: 100%; display: flex; flex-direction: column; gap: var(--spacing-3);">
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-base); width: 24px; text-align: center;">📱</span>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">APP</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 40px; text-align: right;">45%</span>
+                  <div class="progress" style="width: 60px; height: 6px;">
+                    <div class="progress__bar progress__bar--primary" style="width: 45%"></div>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-base); width: 24px; text-align: center;">🌐</span>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">网页</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 40px; text-align: right;">30%</span>
+                  <div class="progress" style="width: 60px; height: 6px;">
+                    <div class="progress__bar progress__bar--success" style="width: 30%"></div>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-base); width: 24px; text-align: center;">💬</span>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">小程序</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 40px; text-align: right;">18%</span>
+                  <div class="progress" style="width: 60px; height: 6px;">
+                    <div class="progress__bar progress__bar--warning" style="width: 18%"></div>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-base); width: 24px; text-align: center;">📄</span>
+                  <span style="flex: 1; font-size: var(--font-size-sm);">H5</span>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 40px; text-align: right;">7%</span>
+                  <div class="progress" style="width: 60px; height: 6px;">
+                    <div class="progress__bar progress__bar--info" style="width: 7%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <h3 class="chart-card__title">⏰ 时段分布</h3>
+            </div>
+            <div class="chart-card__body" style="align-items: flex-start; padding: var(--spacing-2);">
+              <div style="width: 100%; display: flex; flex-direction: column; gap: var(--spacing-3);">
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-sm); width: 50px; color: var(--color-text-secondary);">上午</span>
+                  <div style="flex: 1; display: flex; gap: 2px; height: 20px;">
+                    <div style="flex: 1; background: var(--color-primary-alpha); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-primary); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-primary-alpha); border-radius: 2px;"></div>
+                  </div>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 35px; text-align: right;">28%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-sm); width: 50px; color: var(--color-text-secondary);">下午</span>
+                  <div style="flex: 1; display: flex; gap: 2px; height: 20px;">
+                    <div style="flex: 1; background: var(--color-success); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-success); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-success-bg); border-radius: 2px;"></div>
+                  </div>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 35px; text-align: right;">35%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-sm); width: 50px; color: var(--color-text-secondary);">晚间</span>
+                  <div style="flex: 1; display: flex; gap: 2px; height: 20px;">
+                    <div style="flex: 1; background: var(--color-secondary); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-secondary); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-secondary); border-radius: 2px;"></div>
+                  </div>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 35px; text-align: right;">30%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: var(--spacing-3);">
+                  <span style="font-size: var(--font-size-sm); width: 50px; color: var(--color-text-secondary);">凌晨</span>
+                  <div style="flex: 1; display: flex; gap: 2px; height: 20px;">
+                    <div style="flex: 1; background: var(--color-text-tertiary); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-text-tertiary); border-radius: 2px;"></div>
+                    <div style="flex: 1; background: var(--color-text-tertiary); border-radius: 2px;"></div>
+                  </div>
+                  <span style="font-size: var(--font-size-sm); font-weight: 600; width: 35px; text-align: right;">7%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activity List & Table -->
+        <section class="charts-grid" aria-label="活动详情">
+          <!-- Recent Activities -->
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <h3 class="chart-card__title">🔔 最近动态</h3>
+              <button class="button button--secondary button--sm">查看全部</button>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-item__icon" style="background: var(--color-success-bg); color: var(--color-success);">✓</div>
+                <div class="activity-item__content">
+                  <div class="activity-item__title">「618大促」活动已上线</div>
+                  <div class="activity-item__desc">预计覆盖用户 50W+</div>
+                </div>
+                <div class="activity-item__time">10分钟前</div>
+              </div>
+              
+              <div class="activity-item">
+                <div class="activity-item__icon" style="background: var(--color-warning-bg); color: var(--color-warning);">⚡</div>
+                <div class="activity-item__content">
+                  <div class="activity-item__title">「新用户红包」预算预警</div>
+                  <div class="activity-item__desc">已使用预算 85%</div>
+                </div>
+                <div class="activity-item__time">30分钟前</div>
+              </div>
+              
+              <div class="activity-item">
+                <div class="activity-item__icon" style="background: var(--color-info-bg); color: var(--color-info);">📊</div>
+                <div class="activity-item__content">
+                  <div class="activity-item__title">「签到有礼」数据报告已生成</div>
+                  <div class="activity-item__desc">转化率提升 15%</div>
+                </div>
+                <div class="activity-item__time">1小时前</div>
+              </div>
+              
+              <div class="activity-item">
+                <div class="activity-item__icon" style="background: var(--color-primary-alpha); color: var(--color-primary);">🎯</div>
+                <div class="activity-item__content">
+                  <div class="activity-item__title">「会员日」活动已创建</div>
+                  <div class="activity-item__desc">待审核</div>
+                </div>
+                <div class="activity-item__time">2小时前</div>
+              </div>
+              
+              <div class="activity-item">
+                <div class="activity-item__icon" style="background: var(--color-error-bg); color: var(--color-error);">⚠️</div>
+                <div class="activity-item__content">
+                  <div class="activity-item__title">「限时秒杀」活动已下线</div>
+                  <div class="activity-item__desc">活动到期自动结束</div>
+                </div>
+                <div class="activity-item__time">3小时前</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Activity Table -->
+          <div class="table-card">
+            <div class="table-card__header">
+              <h3 class="table-card__title">📋 活动列表</h3>
+              <div class="table-card__actions">
+                <div class="dropdown" id="export-dropdown">
+                  <button class="button button--secondary button--sm" onclick="toggleDropdown('export-dropdown')">
+                    📥 导出
+                  </button>
+                  <div class="dropdown__menu">
+                    <div class="dropdown__item" onclick="exportData('excel')">📊 导出 Excel</div>
+                    <div class="dropdown__item" onclick="exportData('csv')">📄 导出 CSV</div>
+                    <div class="dropdown__item" onclick="exportData('pdf')">📑 导出 PDF</div>
+                    <div class="dropdown__divider"></div>
+                    <div class="dropdown__item" onclick="exportData('report')">📈 生成报告</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" class="table__checkbox" id="select-all" onchange="toggleSelectAll()"></th>
+                    <th>活动名称</th>
+                    <th>类型</th>
+                    <th>状态</th>
+                    <th style="text-align: right;">参与人数</th>
+                    <th style="text-align: right;">转化率</th>
+                    <th style="text-align: right;">预算</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="checkbox" class="table__checkbox"></td>
+                    <td><a href="#" class="table__link">618年中大促</a></td>
+                    <td><span class="badge badge--info">促销</span></td>
+                    <td><span class="badge badge--success">进行中</span></td>
+                    <td style="text-align: right;">125,680</td>
+                    <td style="text-align: right;">72.3%</td>
+                    <td style="text-align: right;">¥25.0W</td>
+                    <td><button class="button button--ghost button--sm" onclick="showToast('查看详情')">查看</button></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="table__checkbox"></td>
+                    <td><a href="#" class="table__link">新用户专享礼包</a></td>
+                    <td><span class="badge badge--warning">抽奖</span></td>
+                    <td><span class="badge badge--success">进行中</span></td>
+                    <td style="text-align: right;">89,234</td>
+                    <td style="text-align: right;">68.5%</td>
+                    <td style="text-align: right;">¥15.0W</td>
+                    <td><button class="button button--ghost button--sm" onclick="showToast('查看详情')">查看</button></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="table__checkbox"></td>
+                    <td><a href="#" class="table__link">每日签到有礼</a></td>
+                    <td><span class="badge badge--success">签到</span></td>
+                    <td><span class="badge badge--success">进行中</span></td>
+                    <td style="text-align: right;">56,789</td>
+                    <td style="text-align: right;">45.2%</td>
+                    <td style="text-align: right;">¥8.5W</td>
+                    <td><button class="button button--ghost button--sm" onclick="showToast('查看详情')">查看</button></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="table__checkbox"></td>
+                    <td><a href="#" class="table__link">会员专属折扣</a></td>
+                    <td><span class="badge badge--default">会员</span></td>
+                    <td><span class="badge badge--warning">待审核</span></td>
+                    <td style="text-align: right;">--</td>
+                    <td style="text-align: right;">--</td>
+                    <td style="text-align: right;">¥12.0W</td>
+                    <td><button class="button button--ghost button--sm" onclick="showToast('查看详情')">查看</button></td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="table__checkbox"></td>
+                    <td><a href="#" class="table__link">限时秒杀</a></td>
+                    <td><span class="badge badge--info">促销</span></td>
+                    <td><span class="badge badge--default">已结束</span></td>
+                    <td style="text-align: right;">234,567</td>
+                    <td style="text-align: right;">85.6%</td>
+                    <td style="text-align: right;">¥18.0W</td>
+                    <td><button class="button button--ghost button--sm" onclick="showToast('查看详情')">查看</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <div class="pagination__info">共 <strong>128</strong> 条，每页 <strong>10</strong> 条</div>
+              <div class="pagination__pages">
+                <button class="pagination__btn" disabled>‹</button>
+                <button class="pagination__btn pagination__btn--active">1</button>
+                <button class="pagination__btn">2</button>
+                <button class="pagination__btn">3</button>
+                <button class="pagination__btn">...</button>
+                <button class="pagination__btn">13</button>
+                <button class="pagination__btn">›</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script>
+    // 导航项点击
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('nav-item--active'));
+        this.classList.add('nav-item--active');
+      });
+    });
+
+    // 图表时间范围切换
+    document.querySelectorAll('.chart-range-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.chart-range-btn').forEach(b => {
+          b.classList.remove('button--secondary');
+          b.classList.add('button--ghost');
+        });
+        this.classList.remove('button--ghost');
+        this.classList.add('button--secondary');
+        showToast('已切换数据范围');
+      });
+    });
+
+    // 筛选功能
+    function applyFilters() {
+      showToast('筛选条件已应用');
+    }
+
+    function resetFilters() {
+      document.querySelectorAll('.filter-select').forEach(select => select.value = '');
+      showToast('筛选条件已重置');
+    }
+
+    // 导出功能
+    function toggleDropdown(id) {
+      const dropdown = document.getElementById(id);
+      dropdown.classList.toggle('dropdown--open');
+    }
+
+    function exportData(format) {
+      const names = { excel: 'Excel', csv: 'CSV', pdf: 'PDF', report: '数据报告' };
+      showToast('正在导出' + names[format] + '...');
+      toggleDropdown('export-dropdown');
+    }
+
+    // 点击外部关闭下拉菜单
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('dropdown--open'));
+      }
+    });
+
+    // 全选功能
+    function toggleSelectAll() {
+      const selectAll = document.getElementById('select-all');
+      document.querySelectorAll('.table__checkbox').forEach(cb => cb.checked = selectAll.checked);
+    }
+
+    // Toast 提示
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast toast--' + type;
+      toast.innerHTML = '<span>' + message + '</span><button class="toast__close" onclick="this.parentElement.remove()">✕</button>';
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+  </script>
+</body>
+</html>

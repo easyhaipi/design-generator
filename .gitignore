@@ -41,8 +41,10 @@ htmlcov/
 .tox/
 
 # Output
-output/
 dist/
+
+# Keep examples in output
+!output/activity-dashboard/
 
 # Logs
 *.log
